@@ -21,6 +21,9 @@ class Solution {
             );
 
             minCost = Math.min(minCost , cost);
+            if(k >= minCost){
+                break;
+            }
         }
         return dp[i][j] = minCost;
     }
