@@ -5,14 +5,11 @@ class Solution {
     dp[n] = 0;
 
     for(int i = n - 1; i >=0; i--){
-        String temp = "";
         int minCost = Integer.MAX_VALUE;
 
         for(int j = i; j < n ; j++){
-            temp += s.charAt(j);
-
-
-            if(isPalindrome(temp)){
+        
+            if(isPalindrome(s , i , j)){
                 int cost;
 
                 if(j == n - 1){
@@ -29,16 +26,14 @@ class Solution {
     return dp[0];
     }
 
-        private boolean isPalindrome(String s){
-            int left = 0;
-            int right = s.length() - 1;
+        private boolean isPalindrome(String s , int i , int j){
 
-            while(left  < right){
-                if(s.charAt(left) != s.charAt(right)){
+            while(i < j){
+                if(s.charAt(i) != s.charAt(j)){
                     return false;
                 }
-                left++;
-                right--;
+                i++;
+                j--;
             }
             return true;
         }
