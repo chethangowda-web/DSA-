@@ -1,20 +1,17 @@
 class Solution {
     public int majorityElement(int[] nums) {
+        HashMap<Integer , Integer> map = new HashMap<>();
         int n = nums.length;
-        int count =  0;
-        int candidate = 0;
-        for(int i = 0; i < n; i++){
-            
-            if(count == 0){
-                candidate = nums[i];
-            }
+        int threshold = n / 2;
 
-            if(nums[i] == candidate){
-                count++;
-            }else{
-                count--;
-            }
-        }
-        return candidate;
+        for(int num : nums){
+            int count = map.getOrDefault(num , 0) + 1;
+            map.put(num , count);
+        
+        if(count > threshold){
+            return num;
         }
     }
+    return -1;
+}
+}
